@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS Logika Matematika</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        label {
+            display: inline-block;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+        }
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        #hasil {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .wajib {
+            color: green;
+            background-color: #d4edda;
+        }
+        .tidak {
+            color: red;
+            background-color: #f8d7da;
+        }
+        #hukumLogika, #argumenLogis {
+            background-color: #fff;
+            padding: 10px;
+            border-left: 5px solid #007bff;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>UTS Logika Matematika</h1>
+    <p>NIM: 256512001</p>
+    <p>Nama: Muhamad Rizal Saputra</p>
+    <p>Kelas: S1-IF-R-SM1-2025</p>
+    <p>Dosen: Iin Sholihin m. S., Kom</p>
+    <p>Kampus: Masoem University</p>
+
+    <label for="emasCheckbox">Jumlah emas:</label>
+    <input type="checkbox" id="emasCheckbox">
+    <input type="number" id="emasInput" disabled value="0" min="0">
+
+    <br><br>
+
+    <label for="haulInput">Lama Kepemilikan (haul):</label>
+    <input type="number" id="haulInput" min="0">
+
+    <br><br>
+
+    <div id="hasil"></div>
+
+    <p id="hukumLogika">Hukum logika pada perhitungan zakat diatas yaitu hukum konjungsi (AND), karena zakat wajib jika jumlah emas >=85 DAN haul >=1. Hukum ini juga melibatkan hukum implikasi, di mana jika kedua kondisi terpenuhi maka implikasi "wajib zakat" berlaku.</p>
+
+    <p id="argumenLogis"></p>
+
+    <script>
+        const emasCheckbox = document.getElementById('emasCheckbox');
+        const emasInput = document.getElementById('emasInput');
+        const haulInput = document.getElementById('haulInput');
+        const hasilDiv = document.getElementById('hasil');
+        const argumenP = document.getElementById('argumenLogis');
+
+        // Fungsi untuk update hasil dan argumen
+        function updateHasil() {
+            const emas = parseFloat(emasInput.value) || 0;
+            const haul = parseFloat(haulInput.value) || 0;
+
+            if (emas >= 85 && haul >= 1) {
+                hasilDiv.textContent = "Wajib Zakat";
+                hasilDiv.className = "wajib";
+                argumenP.textContent = `Saat ini Anda diwajibkan untuk mengeluarkan zakat karena Anda mempunyai simpanan ${emas} gram emas selama ${haul} tahun.`;
+            } else {
+                hasilDiv.textContent = "Tidak Wajib Zakat";
+                hasilDiv.className = "tidak";
+                if (emas < 85 && haul < 1) {
+                    argumenP.textContent = `Anda tidak wajib zakat karena jumlah emas Anda ${emas} gram (kurang dari 85 gram) dan lama kepemilikan ${haul} tahun (kurang dari 1 tahun).`;
+                } else if (emas < 85) {
+                    argumenP.textContent = `Anda tidak wajib zakat karena jumlah emas Anda ${emas} gram (kurang dari 85 gram), meskipun lama kepemilikan ${haul} tahun.`;
+                } else {
+                    argumenP.textContent = `Anda tidak wajib zakat karena lama kepemilikan ${haul} tahun (kurang dari 1 tahun), meskipun jumlah emas Anda ${emas} gram.`;
+                }
+            }
+        }
+
+        // Event listener untuk checkbox
+        emasCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                emasInput.disabled = false;
+                emasInput.value = "";
+            } else {
+                emasInput.disabled = true;
+                emasInput.value = "0";
+            }
+            updateHasil();
+        });
+
+        // Event listener untuk inputs
+        emasInput.addEventListener('input', updateHasil);
+        haulInput.addEventListener('input', updateHasil);
+
+        // Initial update
+        updateHasil();
+    </script>
+</body>
+</html>
